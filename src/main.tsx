@@ -1,12 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
-import { Provider } from "./components/ui/provider.tsx";
+import { ChakraProvider } from "@chakra-ui/react";
+import { RouterProvider } from "react-router/dom";
+import { system } from "./theme";
+import { router } from "./router";
 
-createRoot(document.getElementById("root")!).render(
+const rootElement = document.getElementById("root");
+if (!rootElement) throw new Error("Элемент #root не найден в index.html");
+
+createRoot(rootElement).render(
   <StrictMode>
-    <Provider>
-      <App />
-    </Provider>
+    <ChakraProvider value={system}>
+      <RouterProvider router={router} />
+    </ChakraProvider>
   </StrictMode>,
 );
