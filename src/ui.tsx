@@ -13,7 +13,6 @@ function formatDate(iso: string): string {
 
 type RLinkProps = Omit<LinkProps, "asChild" | "href"> & { to: string };
 
-// Chakra-ссылка, которая работает как ссылка React Router
 export const RLink = ({ to, children, ...props }: RLinkProps) => (
   <Link asChild textDecoration="none" {...props}>
     <RouterLink to={to}>{children}</RouterLink>
@@ -21,14 +20,7 @@ export const RLink = ({ to, children, ...props }: RLinkProps) => (
 );
 
 export const Meta = ({ children }: { children: ReactNode }) => (
-  <Text
-    fontFamily="ui"
-    fontSize="sm"
-    color="mute"
-    lineHeight="1.5"
-    w="100%"
-    textAlign="right"
-  >
+  <Text fontFamily="ui" fontSize="sm" color="mute" lineHeight="1.5">
     {children}
   </Text>
 );
@@ -55,7 +47,6 @@ export const BackLink = () => (
   </RLink>
 );
 
-// Показывается при первой загрузке данных
 export const Fallback = () => (
   <Container maxW="64rem" px={{ base: 5, md: 8 }}>
     <Text fontFamily="ui" fontSize="sm" color="mute" py={12}>
