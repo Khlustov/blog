@@ -9,6 +9,9 @@ import { useLoaderResult } from "@/helpers/useLoaderResult";
 
 export default function Home() {
   const { posts, hero } = useLoaderResult<typeof homeLoader>();
+
+  console.log({ hero });
+
   const [params, setParams] = useSearchParams();
 
   const categories = useMemo(

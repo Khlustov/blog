@@ -17,6 +17,12 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import KomootEmbed, { type KomootEmbedFields } from "./KomootEmbed";
+
+interface EmbeddedEntry {
+  sys?: { contentType?: { sys?: { id?: string } } };
+  fields?: KomootEmbedFields;
+}
 
 interface AssetFields {
   title?: string;
@@ -115,6 +121,11 @@ const options: Options = {
           borderRadius="2px"
         />
       );
+    },
+    [BLOCKS.EMBEDDED_ENTRY]: (node) => {
+      const entry = node.data.target as EmbeddedEntry | undefined;
+      if (entry?.sys?.contentType?.sys?.id !== "komootEmbed") return null;
+      return <KomootEmbed {...entry.fields} />;
     },
     [INLINES.HYPERLINK]: (node, children) => (
       <Link
