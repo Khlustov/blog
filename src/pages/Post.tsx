@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { Box, Heading } from "@chakra-ui/react";
-import { SITE_NAME } from "../config";
 import { BackLink, PostMeta } from "@/ui";
 import type { postLoader } from "@/helpers/loaders";
 import { useLoaderResult } from "@/helpers/useLoaderResult";
 import RichText from "@/components/RichText";
+
+const SITE_NAME = "Khlustov";
 
 export default function Post() {
   const post = useLoaderResult<typeof postLoader>();
