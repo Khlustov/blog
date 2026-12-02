@@ -11,7 +11,6 @@ import type {
   Inline,
   Text,
 } from "@contentful/rich-text-types";
-import { HERO_FALLBACK_TITLE } from "./config";
 import type { Hero, ImageRef, Post } from "./types";
 import { PLACEHOLDER_IMAGE } from "./helpers/placeholder";
 
@@ -134,7 +133,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 export async function getHero(): Promise<Hero> {
   const fallback: Hero = {
     image: PLACEHOLDER_IMAGE,
-    title: HERO_FALLBACK_TITLE,
+    title: "Placeholder image",
   };
   try {
     const res = await getClient().getEntries<SiteSettingsSkeleton>({

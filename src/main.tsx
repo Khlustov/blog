@@ -4,6 +4,7 @@ import { ChakraProvider } from "@chakra-ui/react";
 import { RouterProvider } from "react-router/dom";
 import { system } from "./theme";
 import { router } from "./router";
+import { ColorModeProvider } from "./components/ui/color-mode";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Элемент #root не найден в index.html");
@@ -11,7 +12,9 @@ if (!rootElement) throw new Error("Элемент #root не найден в ind
 createRoot(rootElement).render(
   <StrictMode>
     <ChakraProvider value={system}>
-      <RouterProvider router={router} />
+      <ColorModeProvider>
+        <RouterProvider router={router} />
+      </ColorModeProvider>
     </ChakraProvider>
   </StrictMode>,
 );

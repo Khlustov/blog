@@ -21,7 +21,14 @@ export const RLink = ({ to, children, ...props }: RLinkProps) => (
 );
 
 export const Meta = ({ children }: { children: ReactNode }) => (
-  <Text fontFamily="ui" fontSize="sm" color="mute" lineHeight="1.5">
+  <Text
+    fontFamily="ui"
+    fontSize="sm"
+    color="mute"
+    lineHeight="1.5"
+    w="100%"
+    textAlign="right"
+  >
     {children}
   </Text>
 );
