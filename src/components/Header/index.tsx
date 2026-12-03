@@ -3,8 +3,13 @@ import { Flex, IconButton } from "@chakra-ui/react";
 import { ColorModeButton } from "../ui/color-mode";
 import { Logo } from "../svg/Logo";
 import { LuMails } from "react-icons/lu";
+import type { FC } from "react";
 
-export const Header = () => {
+interface HeaderProps {
+  openContactsModal: () => void;
+}
+
+export const Header: FC<HeaderProps> = ({ openContactsModal }) => {
   return (
     <Flex
       as="header"
@@ -40,6 +45,7 @@ export const Header = () => {
               height: "5",
             },
           }}
+          onClick={openContactsModal}
         >
           <LuMails />
         </IconButton>
