@@ -12,13 +12,7 @@ export const Header = () => {
       align="center"
       py={{ base: 6, md: 10 }}
     >
-      <RLink
-        to="/"
-        fontFamily="ui"
-        fontWeight="600"
-        color="ink"
-        _hover={{ color: "accent" }}
-      >
+      <RLink to="/" fontFamily="ui" fontWeight="600" color="ink">
         <IconButton
           variant="ghost"
           aria-label="Main page"
