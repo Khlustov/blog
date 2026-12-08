@@ -1,7 +1,14 @@
 import type { ReactNode } from "react";
-import { Container, Link, Text, type LinkProps } from "@chakra-ui/react";
+import {
+  Button,
+  Container,
+  Link,
+  Text,
+  type LinkProps,
+} from "@chakra-ui/react";
 import { Link as RouterLink } from "react-router";
 import type { Post } from "./types";
+import { IoArrowBack } from "react-icons/io5";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("ru-RU", {
@@ -36,14 +43,10 @@ export const PostMeta = ({
 );
 
 export const BackLink = () => (
-  <RLink
-    to="/"
-    fontFamily="ui"
-    fontSize="sm"
-    color="mute"
-    _hover={{ color: "accent" }}
-  >
-    Все записи
+  <RLink to="/">
+    <Button variant="outline">
+      <IoArrowBack /> Все записи
+    </Button>
   </RLink>
 );
 
